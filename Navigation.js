@@ -16,7 +16,7 @@ import PaymentScreen from './screens/PaymentScreen';
 import SendRecommendationScreen from './screens/SendRecommendationScreen';
 import RecommendationScreen from './screens/RecommendationScreen';
 import NotificationsScreen from './screens/NotificationsScreen';
-import CartScreen from './screens/cartScreen';
+import CartScreen from './screens/CartScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import PatientProfile from './screens/PatientProfile';
@@ -28,6 +28,13 @@ import MedicinePaymentScreen from './screens/MedicinePaymentScreen';
 import ConsultationPaymentScreen from './screens/ConsultationPaymentScreen';
 import SetConsultationFeeScreen from './screens/SetConsultationFeeScreen';
 import AllPatientsScreen from './screens/AllPatientsScreen';
+import PharmacistTabs from './screens/PharmacistTabs';
+import ClientChat from './screens/ClientChat';
+import DoctorChat from './screens/DoctorChat';
+import SelectInitialMedicinesScreen from './screens/SelectInitialMedicinesScreen';
+import AddEditMedicineScreen from './screens/AddEditMedicineScreen';
+import ManageInventoryScreen from './screens/ManageInventoryScreen';
+
 import { auth } from './firebaseConfig';
 
 const Stack = createNativeStackNavigator();
@@ -142,6 +149,70 @@ export default function AppNavigator() {
             )
           })}
         />
+        <Stack.Screen 
+  name="PharmacistTabs" 
+  component={PharmacistTabs}
+  options={({ navigation }) => ({
+    headerShown: true,
+    title: 'Pharmacist Dashboard',
+    headerRight: () => (
+      <TouchableOpacity onPress={() => handleLogout(navigation)} style={{ marginRight: 15 }}>
+        <Text style={{ color: COLORS.primary, fontWeight: 'bold' }}>Logout</Text>
+      </TouchableOpacity>
+    )
+  })}
+/>
+<Stack.Screen 
+  name="SelectInitialMedicines"
+  component={SelectInitialMedicinesScreen}
+  options={{
+    headerShown: true,
+    title: 'Select Medicines',
+    headerStyle: { backgroundColor: COLORS.primary },
+    headerTintColor: '#fff',
+  }}
+/>
+<Stack.Screen 
+  name="AddEditMedicine"
+  component={AddEditMedicineScreen}
+  options={{
+    headerShown: true,
+    title: 'Add / Edit Medicine',
+    headerStyle: { backgroundColor: COLORS.primary },
+    headerTintColor: '#fff',
+  }}
+/>
+<Stack.Screen 
+  name="ManageInventory"
+  component={ManageInventoryScreen}
+  options={{
+    headerShown: true,
+    title: 'Manage Inventory',
+    headerStyle: { backgroundColor: COLORS.primary },
+    headerTintColor: '#fff',
+  }}
+/>
+<Stack.Screen 
+  name="ClientChat" 
+  component={ClientChat} 
+  options={{ 
+    headerShown: true, 
+    title: 'Client Chats',
+    headerStyle: { backgroundColor: COLORS.primary },
+    headerTintColor: '#fff',
+  }} 
+/>
+<Stack.Screen 
+  name="DoctorChat" 
+  component={DoctorChat} 
+  options={{ 
+    headerShown: true, 
+    title: 'Doctor Chats',
+    headerStyle: { backgroundColor: COLORS.primary },
+    headerTintColor: '#fff',
+  }} 
+/>
+
 
         <Stack.Screen
           name="Settings"
